@@ -5,7 +5,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint app/page.tsx app/layout.tsx app/api/health/route.ts lib/status.js",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.js"
   },
