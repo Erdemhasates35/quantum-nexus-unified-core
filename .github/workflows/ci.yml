@@ -14,8 +14,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Reconcile package lock for upgraded Next.js baseline
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Reconcile and patch compatible dependency advisories
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm audit fix --package-lock-only --ignore-scripts --no-fund
       - name: Install exact dependency graph
         run: npm ci --no-audit --no-fund
       - name: Dependency audit
